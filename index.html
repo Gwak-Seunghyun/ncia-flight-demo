@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18251d"><meta name="description" content="서울대학교 NCIA Lab의 다중 드론 3차원 비행지도 연구. 같은 30초 비행을 네 가지 카메라 구성으로 재생하고 비교합니다.">
+<title>다중 드론 비행지도 | 서울대학교 NCIA Lab</title>
+<link rel="stylesheet" href="home.css"><script src="results.js" defer></script><script src="home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="wrap top-inner">
+<a href="#main" aria-label="NCIA Lab 연구 홈페이지 처음으로"><img class="logo" src="demo/ncia_lab_logo.png" width="829" height="92" alt="서울대학교 Numerical Computing and Image Analysis Lab"></a>
+<nav aria-label="주요 메뉴"><a href="#research">연구 소개</a><a href="#results">관측 결과</a><a class="nav-demo" href="demo/index.html">데모 열기</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap spread">
+<div class="intro"><p class="project">NCIA LAB <span>/</span> FLIGHT OBSERVATORY</p>
+<h1>다중 드론<br><em>3차원 비행지도</em></h1>
+<p class="lede">서로 다른 카메라에 보이는 드론이 같은 기체일까요? 여러 시점의 관측을 연결해 각 드론이 어디로 움직였는지 한 지도에 그립니다.</p>
+<a class="primary" href="demo/index.html?scene=ptzX-3-09-joint"> <span aria-hidden="true">▶</span> 비행 데모 실행</a>
+<p class="setup">드론 9대 <i></i> 교차 PTZ 3대 <i></i> 합성 비행 30초</p></div>
+<div class="preview"><div class="preview-head"><strong>3D 비행 지도</strong><span>LONG_RETURN</span></div>
+<img class="map" src="assets/flight-map.webp" alt="20초 시점, 세 카메라의 시야와 공통 좌표계에 그려진 드론 궤적" width="1118" height="598">
+<div class="camera-band">
+<figure><img src="assets/camera-1.webp" alt="카메라 1의 2D 검출 화면" width="377" height="212"><figcaption>C1</figcaption></figure>
+<figure><img src="assets/camera-2.webp" alt="카메라 2의 2D 검출 화면" width="377" height="212"><figcaption>C2</figcaption></figure>
+<figure><img src="assets/camera-3.webp" alt="카메라 3의 2D 검출 화면" width="377" height="212"><figcaption>C3</figcaption></figure>
+</div><div class="preview-foot"><span>동기화된 카메라 영상</span><span>00:20 / 00:30</span></div></div>
+</div></section>
+<section class="study wrap" id="research"><div class="section-title"><h2>영상에서 비행지도까지</h2></div>
+<div class="steps"><article><h3>위치와 자세 추정</h3><p>영상 속 로터의 배치를 이용해 드론의 3차원 위치와 기울기를 추정합니다. 카메라의 초점거리와 시야각은 추론에 제공하지 않습니다.</p></article>
+<article><h3>동일 기체 연결</h3><p>PairNet이 서로 다른 카메라가 본 기체의 일치 여부를 판별합니다. 같은 기체로 연결한 관측을 모아 하나의 위치와 궤적으로 표시합니다.</p></article>
+<article><h3>네 가지 관측 방식</h3><p>같은 비행을 단일·교차 카메라, 고정·PTZ 구성으로 비교합니다. PTZ 모드에서는 학습한 정책이 카메라의 방향과 줌을 조절합니다.</p></article></div>
+</section>
+<section class="results" id="results"><div class="wrap"><div class="results-head"><div><h2>관측 결과</h2><p>한 대 이상의 카메라가 검출한 비율과, 기체별 위치를 실제 위치에서 3m 이내로 추정한 비율입니다.</p></div>
+<div class="scope" role="group" aria-label="평가 범위"><button type="button" data-scope="flight" aria-pressed="true">발표 비행</button><button type="button" data-scope="pilot" aria-pressed="false">후보 전체</button></div></div>
+<p id="sample-note" aria-live="polite">드론 9대 · 30초 · 30Hz · 전체 8,109건</p>
+<table><thead><tr><th scope="col">카메라 구성</th><th scope="col">2D 검출률</th><th scope="col">3m 이내 위치 파악률</th><th scope="col"><span class="sr">재생</span></th></tr></thead>
+<tbody id="stats"><tr><th scope="row">단일 고정</th><td>63.49%</td><td>4.69%</td><td><a href="demo/index.html?scene=fixed1-09-joint">재생</a></td></tr>
+<tr><th scope="row">단일 PTZ</th><td>71.03%</td><td>13.75%</td><td><a href="demo/index.html?scene=ptz1-09-joint">재생</a></td></tr>
+<tr><th scope="row">교차 고정</th><td>80.93%</td><td>12.60%</td><td><a href="demo/index.html?scene=fixedX-3-09-joint">재생</a></td></tr>
+<tr><th scope="row">교차 PTZ</th><td>86.15%</td><td>19.92%</td><td><a href="demo/index.html?scene=ptzX-3-09-joint">재생</a></td></tr></tbody></table>
+<p id="interpretation">12개 후보 중 두 지표 모두 교차 PTZ가 1위인 조건은 2개였습니다. 이 가운데 선정한 비행을 30Hz로 다시 녹화한 결과입니다.</p>
+</div></section>
+</main><footer class="wrap"><span>서울대학교 NCIA Lab</span><a href="#main">맨 위로</a></footer>
+</body></html>
