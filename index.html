@@ -37,8 +37,8 @@
 <p class="why-note">실제 도로 영상 · 미국 캘리포니아 도로, PandaSet 장면 113과 158(각 8초) · 라이다: Hesai Pandar64(360° 회전형)와 PandarGT(정면 고정형) 두 대의 점을 모두 사용(라이다에 유리한 쪽), 색은 거리, 밝기는 반사 강도 · 박스는 우리가 표시했습니다: 표지판과 신호등은 라이다로 3D 위치를 고정해 매 프레임 투영했고, 번호판은 데이터셋의 차량 주석을 따라가며 영상으로 위치를 보정했습니다. 오른쪽 박스는 왼쪽과 같은 자리입니다 · 신호 색은 프레임마다 확인했고, 색이 불분명한 좌회전 신호는 표시하지 않았습니다 · 카메라와 라이다 모두 초당 10회 기록되어 영상도 초당 10장 · 이 페이지는 Scale AI, Hesai와 관련이 없습니다.</p>
 <h3 class="why-sub">새와 드론이 섞인 하늘: 카메라와 라이다 비교 (시뮬레이션)</h3>
 <p class="why-lead">드론 영상에서도 마찬가지입니다. 새와 섞여 나는 상황에서 광학 영상은 무엇이 드론이고 무엇이 새인지, 비행체의 정보를 훨씬 직관적으로 전달합니다. 하지만 그 비행체가 하늘 어느 위치에, 얼마나 멀리 떨어져 있는지 알아내기는 매우 어렵습니다.</p>
-<figure class="why-video"><video controls loop playsinline preload="none" poster="assets/sky-camera-lidar.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 카메라와 라이다로 비교한 30초 영상"><source src="assets/sky-camera-lidar.mp4" type="video/mp4"><a href="assets/sky-camera-lidar.mp4">비교 영상 내려받기 (MP4)</a></video>
-<figcaption><span>위: 카메라(왼쪽)와 라이다(오른쪽), 같은 위치·시야·순간 · 아래: 드론 A와 새 B 확대(PTZ 카메라 2칸, 라이다 2칸)</span><span>00:30</span></figcaption></figure>
+<figure class="why-video"><video controls loop playsinline preload="none" poster="assets/sky-camera-lidar-3d.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 카메라와 라이다로 비교한 30초 영상"><source src="assets/sky-camera-lidar-3d.mp4" type="video/mp4"><a href="assets/sky-camera-lidar-3d.mp4">비교 영상 내려받기 (MP4)</a></video>
+<figcaption><span>위: 카메라(왼쪽)와 라이다(오른쪽), 같은 위치·시야·순간 · 아래 왼쪽: 드론 A와 새 B 확대(PTZ 카메라) · 아래 오른쪽: 라이다 점의 3차원 위치와 A, B의 거리</span><span>00:30</span></figcaption></figure>
 <dl class="why-numbers">
 <div><dt>라이다 거리 정확도</dt><dd>약 2cm</dd><p>위치를 재는 데는 가장 정확한 센서</p></div>
 <div><dt>라이다 점이 1개 이상 찍힌 물체</dt><dd id="why-lidar">19%</dd><p>스캔마다, 화면 안 물체 평균 151개 기준</p></div>
@@ -46,7 +46,7 @@
 <div><dt>카메라 판정이 맞은 프레임</dt><dd id="why-clf">93% <small>/ 98%</small></dd><p>드론 A / 새 B, 영상만 보고 판정</p></div>
 <div><dt>130m 거리의 측정 간격</dt><dd>23×45cm <small>/ 1.8cm</small></dd><p>라이다 점 간격 / 4K 카메라 화소 간격</p></div>
 </dl>
-<p class="why-note">시뮬레이션 조건 · 배경은 실제 HDR 사진(Poly Haven “Green Point Park”, CC0)이고, 드론과 새는 같은 사진의 빛으로 렌더링해 합성했습니다 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 30°, 확대 화면은 PTZ 광학 30× · 카메라의 종류와 확률(예: “A: 97% drone”)은 사전학습 모델 CLIP ViT-L/14가 PTZ 영상의 탐지 박스 영역만 보고 낸 값(최근 8프레임 평균)이며, 박스 위치는 시뮬레이션 정답입니다.</p>
+<p class="why-note">시뮬레이션 조건 · 배경은 실제 HDR 사진(Poly Haven “Green Point Park”, CC0)이고, 드론과 새는 같은 사진의 빛으로 렌더링해 합성했습니다 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 30°, 확대 화면은 PTZ 광학 30× · 카메라의 종류와 확률(예: “A: 97% drone”)은 사전학습 모델 CLIP ViT-L/14가 PTZ 영상의 탐지 박스 영역만 보고 낸 값(최근 8프레임 평균)이며, 박스 위치는 시뮬레이션 정답입니다 · 라이다 3D 화면: 최근 1초(스캔 10번)에 라이다가 맞힌 비행체의 점을 실제 3차원 위치에 겹쳐 그렸고, 오래된 점일수록 흐립니다. 회색 점은 지붕과 나무 같은 지상 구조물입니다. A, B 상자는 그 물체에 맞은 라이다 점의 평균 위치에 그렸고(보기 쉽게 7m 크기로 키움), 1초 넘게 점이 없으면 점선, 3초 넘게 없으면 “라이다 점 없음”으로 표시합니다. 점이 어느 물체에 맞았는지는 시뮬레이션 정답을 썼습니다.</p>
 <p class="why-close"><strong>결국 광학 영상은 객체를 인식하고 전체 상황을 이해하는 데 매우 뛰어나지만, 깊이감과 공간감을 이해하는 데는 한계가 있습니다.</strong> 이 연구는 비행하는 드론에 대해 이 문제를 푸는 데 초점을 두며, 군사적 응용을 목표로 합니다.</p>
 </div></section>
 <section class="study wrap" id="research"><div class="section-title"><h2>영상에서 비행지도까지</h2></div>
