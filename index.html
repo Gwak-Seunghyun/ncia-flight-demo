@@ -33,11 +33,12 @@
 <figcaption><span>위: 라이다(왼쪽)와 카메라(오른쪽), 같은 위치·시야·순간 · 아래: 드론 A와 새 B 확대(라이다 2칸, PTZ 카메라 2칸)</span><span>00:30</span></figcaption></figure>
 <dl class="why-numbers">
 <div><dt>라이다 거리 정확도</dt><dd>약 2cm</dd><p>위치를 재는 데는 가장 정확한 센서</p></div>
-<div><dt>라이다 점이 1개 이상 찍힌 물체</dt><dd id="why-lidar">18%</dd><p>스캔마다, 화면 안 물체 평균 130개 기준</p></div>
-<div><dt>카메라 4K 화소 10개 이상인 물체</dt><dd id="why-camera">99%</dd><p>같은 시야, 같은 순간</p></div>
-<div><dt>130m 거리의 측정 간격</dt><dd>23×45cm <small>/ 1.2cm</small></dd><p>라이다 점 간격 / 4K 카메라 화소 간격</p></div>
+<div><dt>라이다 점이 1개 이상 찍힌 물체</dt><dd id="why-lidar">19%</dd><p>스캔마다, 화면 안 물체 평균 151개 기준</p></div>
+<div><dt>카메라 4K 화소 10개 이상인 물체</dt><dd id="why-camera">89%</dd><p>같은 시야, 같은 순간</p></div>
+<div><dt>카메라 판정이 맞은 프레임</dt><dd id="why-clf">93% <small>/ 98%</small></dd><p>드론 A / 새 B, 영상만 보고 판정</p></div>
+<div><dt>130m 거리의 측정 간격</dt><dd>23×45cm <small>/ 1.8cm</small></dd><p>라이다 점 간격 / 4K 카메라 화소 간격</p></div>
 </dl>
-<p class="why-note">시뮬레이션 조건 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 20°, 확대 화면은 PTZ 광학 30× 4K 영상의 일부 · A·B 표시는 시뮬레이션 정답입니다.</p>
+<p class="why-note">시뮬레이션 조건 · 배경은 실제 HDR 사진(Poly Haven “Green Point Park”, CC0)이고, 드론과 새는 같은 사진의 빛으로 렌더링해 합성했습니다 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 30°, 확대 화면은 PTZ 광학 30× · 카메라의 종류와 확률(예: “A: 97% drone”)은 사전학습 모델 CLIP ViT-L/14가 PTZ 영상의 탐지 박스 영역만 보고 낸 값(최근 8프레임 평균)이며, 박스 위치는 시뮬레이션 정답입니다.</p>
 </div></section>
 <section class="study wrap" id="research"><div class="section-title"><h2>영상에서 비행지도까지</h2></div>
 <div class="steps"><article><h3>위치와 자세 추정</h3><p>영상 속 로터의 배치를 이용해 드론의 3차원 위치와 기울기를 추정합니다. 카메라의 초점거리와 시야각은 추론에 제공하지 않습니다.</p></article>
