@@ -23,3 +23,7 @@ function showScope(scope){
 }
 for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>showScope(b.dataset.scope);
 showScope('flight');
+for(const v of document.querySelectorAll('.why-video video'))v.addEventListener('play',()=>{
+ const r=v.closest('figure').getBoundingClientRect();
+ if(r.top<0||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-Math.max(0,(innerHeight-r.height)/2),behavior:'smooth'});
+});
