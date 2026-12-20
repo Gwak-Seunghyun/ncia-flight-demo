@@ -10,7 +10,7 @@
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="top"><div class="wrap top-inner">
 <a href="#main" aria-label="NCIA Lab 연구 홈페이지 처음으로"><img class="logo" src="demo/ncia_lab_logo.png" width="829" height="92" alt="서울대학교 Numerical Computing and Image Analysis Lab"></a>
-<nav aria-label="주요 메뉴"><a href="#research">연구 소개</a><a href="#results">관측 결과</a><a class="nav-demo" href="demo/index.html">데모 열기</a></nav></div></header>
+<nav aria-label="주요 메뉴"><a href="#why">왜 카메라인가</a><a href="#research">연구 소개</a><a href="#results">관측 결과</a><a class="nav-demo" href="demo/index.html">데모 열기</a></nav></div></header>
 <main id="main">
 <section class="hero"><div class="wrap spread">
 <div class="intro"><p class="project">NCIA LAB <span>/</span> FLIGHT OBSERVATORY</p>
@@ -25,6 +25,18 @@
 <figure><img src="assets/camera-2.webp" alt="카메라 2의 2D 검출 화면" width="377" height="212"><figcaption>C2</figcaption></figure>
 <figure><img src="assets/camera-3.webp" alt="카메라 3의 2D 검출 화면" width="377" height="212"><figcaption>C3</figcaption></figure>
 </div><div class="preview-foot"><span>동기화된 카메라 영상</span><span>00:20 / 00:30</span></div></div>
+</div></section>
+<section class="why" id="why"><div class="wrap">
+<div class="why-head"><h2>왜 카메라만으로 추적할까요</h2>
+<p>새와 드론이 섞여 나는 하늘을 같은 자리에서 라이다와 카메라로 본 시뮬레이션입니다. 130m 앞의 드론에는 라이다 점이 한두 개 찍히거나 아예 찍히지 않지만, 카메라는 회전날개와 날갯짓까지 봅니다. 테슬라가 라이다 없이 카메라로 자율주행을 학습하는 것처럼, 우리는 카메라만으로 드론을 찾고 여러 대의 카메라로 3차원 위치를 추적합니다.</p></div>
+<figure class="why-video"><video controls playsinline preload="none" poster="assets/lidar-vs-camera.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 라이다와 카메라로 비교한 44초 영상"><source src="assets/lidar-vs-camera.mp4" type="video/mp4"><a href="assets/lidar-vs-camera.mp4">비교 영상 내려받기 (MP4, 13MB)</a></video>
+<figcaption><span>라이다(왼쪽)와 카메라(오른쪽) · 같은 위치, 같은 시야, 같은 순간</span><span>00:44</span></figcaption></figure>
+<dl class="why-numbers">
+<div><dt>라이다 점이 1개 이상 찍힌 물체</dt><dd>12%</dd><p>스캔마다, 화면 안 물체 평균 54개 기준</p></div>
+<div><dt>카메라 4K 화소 10개 이상인 물체</dt><dd>99%</dd><p>같은 시야, 같은 순간</p></div>
+<div><dt>130m 거리의 측정 간격</dt><dd>23×45cm <small>/ 1.2cm</small></dd><p>라이다 점 간격 / 4K 카메라 화소 간격</p></div>
+</dl>
+<p class="why-note">시뮬레이션 조건 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 20°, 확대 화면은 PTZ 광학 30× 4K 영상의 일부 · 라벨은 시뮬레이션 정답입니다.</p>
 </div></section>
 <section class="study wrap" id="research"><div class="section-title"><h2>영상에서 비행지도까지</h2></div>
 <div class="steps"><article><h3>위치와 자세 추정</h3><p>영상 속 로터의 배치를 이용해 드론의 3차원 위치와 기울기를 추정합니다. 카메라의 초점거리와 시야각은 추론에 제공하지 않습니다.</p></article>
