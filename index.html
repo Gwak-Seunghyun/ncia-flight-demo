@@ -27,13 +27,14 @@
 </div><div class="preview-foot"><span>동기화된 카메라 영상</span><span>00:20 / 00:30</span></div></div>
 </div></section>
 <section class="why" id="why"><div class="wrap">
-<div class="why-head"><h2>왜 카메라만으로 추적할까요</h2>
-<p>새와 드론이 섞여 나는 하늘을 같은 자리에서 라이다와 카메라로 본 시뮬레이션입니다. 130m 앞의 드론에는 라이다 점이 한두 개 찍히거나 아예 찍히지 않지만, 카메라는 회전날개와 날갯짓까지 봅니다. 테슬라가 라이다 없이 카메라로 자율주행을 학습하는 것처럼, 우리는 카메라만으로 드론을 찾고 여러 대의 카메라로 3차원 위치를 추적합니다.</p></div>
-<figure class="why-video"><video controls playsinline preload="none" poster="assets/lidar-vs-camera.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 라이다와 카메라로 비교한 44초 영상"><source src="assets/lidar-vs-camera.mp4" type="video/mp4"><a href="assets/lidar-vs-camera.mp4">비교 영상 내려받기 (MP4, 13MB)</a></video>
-<figcaption><span>라이다(왼쪽)와 카메라(오른쪽) · 같은 위치, 같은 시야, 같은 순간</span><span>00:44</span></figcaption></figure>
+<div class="why-head"><p class="why-kicker">왜 카메라만으로 추적할까요</p><h2>라이다는 위치를, 고화질 영상은 상황을 봅니다</h2>
+<p>테슬라는 라이다 없이 카메라 영상으로 신경망을 학습해 주행 상황을 실시간으로 이해합니다. 라이다는 물체의 위치를 재는 데 가장 정확한 센서입니다. 하지만 그 물체가 무엇인지, 어떻게 움직이는지, 주변과 어떤 관계인지는 고화질 영상에 담깁니다. 우리가 카메라만으로 드론을 추적하는 이유도 같습니다. 새와 드론이 섞여 나는 하늘에서 두 센서가 무엇을 보는지 비교했습니다.</p></div>
+<figure class="why-video"><video controls playsinline preload="none" poster="assets/lidar-vs-camera.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 라이다와 카메라로 비교한 46초 영상"><source src="assets/lidar-vs-camera.mp4" type="video/mp4"><a href="assets/lidar-vs-camera.mp4">비교 영상 내려받기 (MP4)</a></video>
+<figcaption><span>라이다(왼쪽)와 카메라(오른쪽) · 같은 위치, 같은 시야, 같은 순간</span><span>00:46</span></figcaption></figure>
 <dl class="why-numbers">
-<div><dt>라이다 점이 1개 이상 찍힌 물체</dt><dd>12%</dd><p>스캔마다, 화면 안 물체 평균 54개 기준</p></div>
-<div><dt>카메라 4K 화소 10개 이상인 물체</dt><dd>99%</dd><p>같은 시야, 같은 순간</p></div>
+<div><dt>라이다 거리 정확도</dt><dd>약 2cm</dd><p>위치를 재는 데는 가장 정확한 센서</p></div>
+<div><dt>라이다 점이 1개 이상 찍힌 물체</dt><dd id="why-lidar">11%</dd><p>스캔마다, 화면 안 물체 평균 54개 기준</p></div>
+<div><dt>카메라 4K 화소 10개 이상인 물체</dt><dd id="why-camera">99%</dd><p>같은 시야, 같은 순간</p></div>
 <div><dt>130m 거리의 측정 간격</dt><dd>23×45cm <small>/ 1.2cm</small></dd><p>라이다 점 간격 / 4K 카메라 화소 간격</p></div>
 </dl>
 <p class="why-note">시뮬레이션 조건 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 20°, 확대 화면은 PTZ 광학 30× 4K 영상의 일부 · 라벨은 시뮬레이션 정답입니다.</p>
