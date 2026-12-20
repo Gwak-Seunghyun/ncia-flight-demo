@@ -29,6 +29,16 @@
 <section class="why" id="why"><div class="wrap">
 <div class="why-head"><p class="why-kicker">왜 카메라만으로 추적할까요</p><h2>라이다는 위치를, 고화질 영상은 상황을 봅니다</h2>
 <p>테슬라는 라이다 없이 카메라 영상으로 신경망을 학습해 주행 상황을 실시간으로 이해합니다. 라이다는 물체의 위치를 재는 데 가장 정확한 센서입니다. 하지만 그 물체가 무엇인지, 어떻게 움직이는지, 주변과 어떤 관계인지는 고화질 영상에 담깁니다. 우리가 카메라만으로 드론을 추적하는 이유도 같습니다. 새와 드론이 섞여 나는 하늘에서 두 센서가 무엇을 보는지 비교했습니다.</p></div>
+<div class="why-motive">
+<div class="why-motive-text"><h3>테슬라가 비전을 택한 이유</h3>
+<blockquote>“고정밀 라이다 지도를 수집하고, 만들고, 유지하는 방식은 확장할 수 없습니다.”</blockquote>
+<blockquote>“레이더를 떼어 냈고, 이 차들은 비전만으로 주행합니다.”</blockquote>
+<p class="why-cite">Andrej Karpathy, 당시 Tesla AI 총책임자 · CVPR 2021 자율주행 워크숍 기조연설. 그는 학습된 비전 시스템이 레이더보다 훨씬 정확해져 레이더가 오히려 잡음이 되기 시작했다고 설명했습니다.</p>
+<p class="why-cite">카메라로 픽셀마다 깊이를 추정해 라이다 같은 3D 점구름을 만드는 방법(pseudo-lidar)은 <a href="https://www.youtube.com/watch?v=hx7BXih7zx8" target="_blank" rel="noopener">2020년 ScaledML 발표</a>에서 설명했습니다.</p></div>
+<figure class="why-talk"><iframe src="https://www.youtube-nocookie.com/embed/g6bOwQdCJrc" title="CVPR 2021 WAD Keynote, Andrej Karpathy (Tesla)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<figcaption><span>[CVPR'21 WAD] Keynote, Andrej Karpathy (Tesla) · 31분</span><span>YouTube · WAD at CVPR</span></figcaption></figure>
+</div>
+<h3 class="why-sub">새와 드론이 섞인 하늘: 라이다와 카메라 비교 (시뮬레이션)</h3>
 <figure class="why-video"><video controls loop playsinline preload="none" poster="assets/lidar-vs-camera.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 라이다와 카메라로 비교한 30초 영상"><source src="assets/lidar-vs-camera.mp4" type="video/mp4"><a href="assets/lidar-vs-camera.mp4">비교 영상 내려받기 (MP4)</a></video>
 <figcaption><span>위: 라이다(왼쪽)와 카메라(오른쪽), 같은 위치·시야·순간 · 아래: 드론 A와 새 B 확대(라이다 2칸, PTZ 카메라 2칸)</span><span>00:30</span></figcaption></figure>
 <dl class="why-numbers">
