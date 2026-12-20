@@ -27,15 +27,16 @@
 </div><div class="preview-foot"><span>동기화된 카메라 영상</span><span>00:20 / 00:30</span></div></div>
 </div></section>
 <section class="why" id="why"><div class="wrap">
-<div class="why-head"><p class="why-kicker">왜 카메라만으로 추적할까요</p><h2>라이다는 위치를, 고화질 영상은 상황을 봅니다</h2>
-<p>테슬라는 라이다 없이 카메라 영상으로 신경망을 학습해 주행 상황을 실시간으로 이해합니다. 라이다는 물체의 위치를 재는 데 가장 정확한 센서입니다. 하지만 그 물체가 무엇인지, 어떻게 움직이는지, 주변과 어떤 관계인지는 고화질 영상에 담깁니다. 우리가 카메라만으로 드론을 추적하는 이유도 같습니다. 실제 도로와, 새와 드론이 섞여 나는 하늘에서 두 센서가 무엇을 보는지 비교했습니다.</p></div>
+<div class="why-head"><p class="why-kicker">왜 카메라로 추적할까요</p><h2>영상은 무엇인지 알려 줍니다. 남은 문제는 거리입니다</h2>
+<p>광학 영상에는 사물을 알아보고 상황을 이해하는 데 필요한 정보가 대부분 담겨 있습니다. 부족한 것은 깊이, 곧 그 물체가 얼마나 멀리 있는지입니다. 실제 도로와, 새와 드론이 섞여 나는 하늘에서 카메라와 라이다가 각각 무엇을 보는지 비교했습니다.</p></div>
 <h3 class="why-sub">실제 도로: 표지판, 번호판, 신호는 카메라에만 보입니다</h3>
-<p class="why-lead">라이다는 거리(심도)를 정확히 줍니다. 하지만 표지판의 내용, 번호판, 신호등의 색은 라이다 점에 담기지 않습니다. 전체 상황을 이해하려면 가시광선 영상이 주는 문맥이 필요합니다. 라이다에만 의존할 수 없는 이유입니다.</p>
+<p class="why-lead">광학 영상은 표지판, 신호등, 번호판처럼 판단에 필요한 정보를 아주 많이 가져다줍니다. 사람이 바라보는 시선과 같으므로, 사람과 같은 판단을 배우게 할 수 있습니다. 테슬라가 라이다 없이 카메라 영상으로 주행을 학습하는 것도 같은 논리입니다. 유일하게 남은 문제는 심도입니다. 앞차와의 거리는 라이다가 비교적 정확하게 알아내지만, 영상만으로는 거리를 재는 데 한계가 있습니다.</p>
 <figure class="why-video why-wide"><video controls loop playsinline preload="none" poster="assets/real-drive-hl.webp" width="1920" height="538" aria-label="실제 도로 주행에서 카메라에는 보이고 라이다에는 보이지 않는 표지판, 번호판, 신호등을 박스로 표시한 16초 영상"><source src="assets/real-drive-hl.mp4" type="video/mp4"><a href="assets/real-drive-hl.mp4">실제 도로 비교 영상 내려받기 (MP4)</a></video>
 <figcaption><span>왼쪽: 정면 카메라 · 오른쪽: 같은 순간의 라이다 점을 카메라 시점에 투영 · 같은 자리의 박스: 노랑 표지판과 간판, 파랑 번호판, 초록 신호</span><span>00:16</span></figcaption></figure>
 <p class="why-src"><b>출처: PandaSet</b> · 라이다 제조사 Hesai와 Scale AI가 공개한 실제 주행 데이터(CC BY 4.0)로 우리가 편집 · <span class="nw">테슬라 영상이 아닙니다</span></p>
 <p class="why-note">실제 도로 영상 · 미국 캘리포니아 도로, PandaSet 장면 113과 158(각 8초) · 라이다: Hesai Pandar64(360° 회전형)와 PandarGT(정면 고정형) 두 대의 점을 모두 사용(라이다에 유리한 쪽), 색은 거리, 밝기는 반사 강도 · 박스는 우리가 표시했습니다: 표지판과 신호등은 라이다로 3D 위치를 고정해 매 프레임 투영했고, 번호판은 데이터셋의 차량 주석을 따라가며 영상으로 위치를 보정했습니다. 오른쪽 박스는 왼쪽과 같은 자리입니다 · 신호 색은 프레임마다 확인했고, 색이 불분명한 좌회전 신호는 표시하지 않았습니다 · 카메라와 라이다 모두 초당 10회 기록되어 영상도 초당 10장 · 이 페이지는 Scale AI, Hesai와 관련이 없습니다.</p>
 <h3 class="why-sub">새와 드론이 섞인 하늘: 카메라와 라이다 비교 (시뮬레이션)</h3>
+<p class="why-lead">드론 영상에서도 마찬가지입니다. 새와 섞여 나는 상황에서 광학 영상은 무엇이 드론이고 무엇이 새인지, 비행체의 정보를 훨씬 직관적으로 전달합니다. 하지만 그 비행체가 하늘 어느 위치에, 얼마나 멀리 떨어져 있는지 알아내기는 매우 어렵습니다.</p>
 <figure class="why-video"><video controls loop playsinline preload="none" poster="assets/sky-camera-lidar.webp" width="1920" height="1080" aria-label="새와 드론이 섞인 하늘을 카메라와 라이다로 비교한 30초 영상"><source src="assets/sky-camera-lidar.mp4" type="video/mp4"><a href="assets/sky-camera-lidar.mp4">비교 영상 내려받기 (MP4)</a></video>
 <figcaption><span>위: 카메라(왼쪽)와 라이다(오른쪽), 같은 위치·시야·순간 · 아래: 드론 A와 새 B 확대(PTZ 카메라 2칸, 라이다 2칸)</span><span>00:30</span></figcaption></figure>
 <dl class="why-numbers">
@@ -46,6 +47,7 @@
 <div><dt>130m 거리의 측정 간격</dt><dd>23×45cm <small>/ 1.8cm</small></dd><p>라이다 점 간격 / 4K 카메라 화소 간격</p></div>
 </dl>
 <p class="why-note">시뮬레이션 조건 · 배경은 실제 HDR 사진(Poly Haven “Green Point Park”, CC0)이고, 드론과 새는 같은 사진의 빛으로 렌더링해 합성했습니다 · 라이다: 128채널, 0.1°×0.2°, 10Hz, 반사율 10%에서 200m, 빔 중심이 물체에 닿으면 검출로 처리(라이다에 유리한 가정) · 카메라: 4K, 시야 30°, 확대 화면은 PTZ 광학 30× · 카메라의 종류와 확률(예: “A: 97% drone”)은 사전학습 모델 CLIP ViT-L/14가 PTZ 영상의 탐지 박스 영역만 보고 낸 값(최근 8프레임 평균)이며, 박스 위치는 시뮬레이션 정답입니다.</p>
+<p class="why-close"><strong>결국 광학 영상은 객체를 인식하고 전체 상황을 이해하는 데 매우 뛰어나지만, 깊이감과 공간감을 이해하는 데는 한계가 있습니다.</strong> 이 연구는 비행하는 드론에 대해 이 문제를 푸는 데 초점을 두며, 군사적 응용을 목표로 합니다.</p>
 </div></section>
 <section class="study wrap" id="research"><div class="section-title"><h2>영상에서 비행지도까지</h2></div>
 <div class="steps"><article><h3>위치와 자세 추정</h3><p>영상 속 로터의 배치를 이용해 드론의 3차원 위치와 기울기를 추정합니다. 카메라의 초점거리와 시야각은 추론에 제공하지 않습니다.</p></article>
